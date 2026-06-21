@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AaharAI — AI-powered Indian food & nutrition advisor</title>
+  <meta name="description" content="AaharAI rates every dish for your exact health profile — diabetes, BP, thyroid, PCOS and more. Works offline. No account needed. Built for Indian food.">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal: #0B5568;
+      --teal-light: #E8F4F7;
+      --teal-mid: #1a7a94;
+      --text: #1a1a1a;
+      --muted: #555;
+      --border: #dde8ec;
+      --white: #fff;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text);
+      line-height: 1.65;
+      background: #f7fbfc;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-brand { font-weight: 800; font-size: 20px; color: var(--teal); text-decoration: none; }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+    .nav-links a:hover { color: var(--teal); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #0B5568 0%, #1a7a94 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 80px 24px 90px;
+    }
+    .hero-logo { font-size: 72px; line-height: 1; margin-bottom: 16px; }
+    .hero h1 {
+      font-size: clamp(32px, 6vw, 52px);
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+    }
+    .hero-tagline {
+      font-size: clamp(16px, 3vw, 22px);
+      opacity: 0.9;
+      margin-bottom: 32px;
+      font-weight: 400;
+    }
+    .hero-sub {
+      font-size: 15px;
+      opacity: 0.75;
+      max-width: 520px;
+      margin: 0 auto 40px;
+    }
+    .cta-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-block;
+      background: var(--white);
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 16px;
+      padding: 14px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    .btn-outline {
+      display: inline-block;
+      border: 2px solid rgba(255,255,255,0.7);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 15px;
+      padding: 12px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.15); }
+
+    /* ── SECTIONS ── */
+    section { padding: 72px 24px; }
+    .container { max-width: 960px; margin: 0 auto; }
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: clamp(24px, 4vw, 38px);
+      font-weight: 800;
+      color: var(--teal);
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+    .section-intro {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 48px;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; }
+    .step { text-align: center; }
+    .step-icon { font-size: 48px; margin-bottom: 12px; }
+    .step-num {
+      display: inline-block;
+      background: var(--teal);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+    .step h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+    .step p { font-size: 14px; color: var(--muted); }
+
+    /* ── FEATURES GRID ── */
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .feature-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: box-shadow 0.15s;
+    }
+    .feature-card:hover { box-shadow: 0 4px 20px rgba(11,85,104,0.1); }
+    .feature-icon { font-size: 32px; margin-bottom: 10px; }
+    .feature-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; color: var(--teal); }
+    .feature-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* ── CONDITIONS STRIP ── */
+    .conditions-section { background: var(--teal-light); }
+    .conditions-grid {
+      display: flex; flex-wrap: wrap; gap: 12px; margin-top: 0;
+    }
+    .condition-chip {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 8px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--teal);
+    }
+
+    /* ── FOOD TYPES ── */
+    .food-section { background: var(--white); }
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 14px;
+    }
+    .food-chip {
+      background: var(--teal-light);
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--teal);
+    }
+    .food-chip .food-emoji { font-size: 28px; display: block; margin-bottom: 6px; }
+
+    /* ── PRIVACY ── */
+    .privacy-section { background: var(--teal); color: var(--white); text-align: center; }
+    .privacy-section .section-title { color: var(--white); }
+    .privacy-section .section-intro { color: rgba(255,255,255,0.8); margin: 0 auto 32px; }
+    .privacy-points {
+      display: flex; flex-wrap: wrap; gap: 16px; justify-content: center;
+      margin-bottom: 40px;
+    }
+    .privacy-point {
+      background: rgba(255,255,255,0.12);
+      border-radius: 50px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* ── DOWNLOAD ── */
+    .download-section { text-align: center; background: #f7fbfc; }
+    .store-btn {
+      display: inline-block;
+      background: var(--teal);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 16px;
+      padding: 16px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      margin: 8px;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .store-btn:hover { background: var(--teal-mid); transform: translateY(-2px); }
+    .coming-soon { font-size: 13px; color: var(--muted); margin-top: 16px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--teal);
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      padding: 40px 24px;
+      font-size: 14px;
+    }
+    footer a { color: rgba(255,255,255,0.9); text-decoration: none; margin: 0 12px; }
+    footer a:hover { color: var(--white); }
+    .footer-links { margin-bottom: 16px; }
+    .footer-logo { font-size: 28px; margin-bottom: 8px; }
+
+    @media (max-width: 600px) {
+      nav { padding: 0 16px; }
+      .nav-links { gap: 16px; }
+      section { padding: 56px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="/">🌿 AaharAI</a>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#privacy">Privacy</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-logo">🌿</div>
+  <h1>Know your food.<br>Live better.</h1>
+  <p class="hero-tagline">AI-powered Indian food &amp; nutrition advisor</p>
+  <p class="hero-sub">
+    Every dish rated for your exact health conditions — diabetes, BP, thyroid, PCOS, and more.
+    No account needed. All your data stays on your device.
+  </p>
+  <div class="cta-group">
+    <a class="btn-primary" href="#download">⬇️ Download for Android</a>
+    <a class="btn-outline" href="#features">See what it does</a>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section>
+  <div class="container">
+    <p class="section-label">How it works</p>
+    <h2 class="section-title">Smart nutrition in 3 taps</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-icon">👤</div>
+        <span class="step-num">STEP 1</span>
+        <h3>Set up your profile</h3>
+        <p>Tell us your health conditions, medications, allergies, and diet type. Takes under 2 minutes.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">🍛</div>
+        <span class="step-num">STEP 2</span>
+        <h3>Pick any dish</h3>
+        <p>Browse 200+ Indian dishes, type any name, or snap a photo. The AI identifies it instantly.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">⭐</div>
+        <span class="step-num">STEP 3</span>
+        <h3>Get your personal rating</h3>
+        <p>BEST · GOOD · OK · BAD — with a reason, a recipe, and drug-food warnings if needed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" style="background: var(--white);">
+  <div class="container">
+    <p class="section-label">Features</p>
+    <h2 class="section-title">Everything you need to eat well</h2>
+    <p class="section-intro">Built for Indian households — families, health conditions, regional cuisines, and real daily habits.</p>
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon">⭐</div>
+        <h3>AI Food Ratings</h3>
+        <p>Every dish scored BEST / GOOD / OK / BAD specifically for your health profile. Includes a short health tip and a recipe adapted to your dietary preferences.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📷</div>
+        <h3>Scan &amp; Identify</h3>
+        <p>Point your camera at any meal — the AI identifies the dish and takes you straight to its rating. Also scans packaged food barcodes.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📔</div>
+        <h3>Food Journal</h3>
+        <p>Log every meal with the exact time you ate it. View your day broken into Breakfast, Lunch, Snacks, and Dinner. See meal gaps colour-coded for optimal eating patterns.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Daily Score</h3>
+        <p>Get a 1–10 day score based on your meal choices — what went well and what to improve. Request a detailed AI review with one tap.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">💧</div>
+        <h3>Hydration Tracker</h3>
+        <p>Track all your drinks — water, coffee, tea, juice, and shakes. Pick the variety (Iced Latte, Masala Chai, Mango Shake…) and size. 7-day history bars keep you on track.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🍎</div>
+        <h3>Quick Snacks</h3>
+        <p>One-tap logging for 17 common snacks — fruits, nuts, and treats. No sheet, no AI call — just tap and it's logged instantly.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🌿</div>
+        <h3>Custom Curry Builder</h3>
+        <p>Build a curry from scratch — choose your vegetables, oil, and spices. Log it as a single dish or get it rated before you even cook it.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">↺</div>
+        <h3>Repeat a Meal</h3>
+        <p>Ate the same thing as yesterday? Log it in two taps from the Repeat sheet. Works across all 4 entry points — great for daily routines and leftovers.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">💊</div>
+        <h3>Drug-Food Warnings</h3>
+        <p>Purple warning cards appear whenever a dish could interact with one of your medications — statins, metformin, thyroid meds, blood thinners, and more.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📈</div>
+        <h3>Health Diary</h3>
+        <p>Log blood pressure, blood glucose, and weight. Set up medication programs with daily reminders. Export a wellness report to share with your doctor.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🧺</div>
+        <h3>Smart Pantry</h3>
+        <p>Mark what's in your kitchen and get condition-specific tips on each ingredient. Build shopping lists and share them in one tap.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🌙</div>
+        <h3>Fasting Tracker</h3>
+        <p>Start a fast (Intermittent 16:8, Ekadashi, Navratri…) with one tap. Live timer shows hours elapsed. Meal notifications auto-pause while you fast.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">👨‍👩‍👧</div>
+        <h3>Family Profiles</h3>
+        <p>Add every family member with their own health conditions and preferences. Switch between profiles in one tap — everyone gets personalised ratings.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔔</div>
+        <h3>Meal Reminders</h3>
+        <p>Smart notifications remind you to log meals at breakfast, lunch, snack, and dinner times. Check-in or skip — the app learns your habits.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📤</div>
+        <h3>Backup &amp; Export</h3>
+        <p>Export your entire journal as a JSON backup. Restore it on a new device in seconds. Also export a wellness PDF report formatted for healthcare providers.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONDITIONS -->
+<section class="conditions-section">
+  <div class="container">
+    <p class="section-label">Health conditions supported</p>
+    <h2 class="section-title">Built around your conditions</h2>
+    <p class="section-intro">Not generic advice — every rating is filtered through your specific diagnoses and medications.</p>
+    <div class="conditions-grid">
+      <span class="condition-chip">🩸 Type 2 Diabetes</span>
+      <span class="condition-chip">🩸 Type 1 Diabetes</span>
+      <span class="condition-chip">❤️ High Blood Pressure</span>
+      <span class="condition-chip">🫀 Heart Disease</span>
+      <span class="condition-chip">🦋 Hypothyroidism</span>
+      <span class="condition-chip">🦋 Hyperthyroidism</span>
+      <span class="condition-chip">💪 PCOS</span>
+      <span class="condition-chip">🦴 Osteoporosis</span>
+      <span class="condition-chip">🫁 Kidney Disease (CKD)</span>
+      <span class="condition-chip">🍺 Fatty Liver (NAFLD)</span>
+      <span class="condition-chip">🎗️ High Cholesterol</span>
+      <span class="condition-chip">🤰 Pregnancy</span>
+      <span class="condition-chip">🧠 Anaemia</span>
+      <span class="condition-chip">💊 On Statins</span>
+      <span class="condition-chip">💊 On Metformin</span>
+      <span class="condition-chip">💊 On Thyroid Meds</span>
+      <span class="condition-chip">🌾 Gluten Intolerance</span>
+      <span class="condition-chip">🥛 Lactose Intolerance</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOD TYPES -->
+<section class="food-section">
+  <div class="container">
+    <p class="section-label">Food coverage</p>
+    <h2 class="section-title">200+ Indian dishes &amp; counting</h2>
+    <p class="section-intro">From South Indian breakfast to Andhra curries, Mughlai mains, street food, and everyday dal-rice — all rated.</p>
+    <div class="food-grid">
+      <div class="food-chip"><span class="food-emoji">🍚</span>Rice dishes</div>
+      <div class="food-chip"><span class="food-emoji">🫓</span>Breads</div>
+      <div class="food-chip"><span class="food-emoji">🍲</span>Curries</div>
+      <div class="food-chip"><span class="food-emoji">🥣</span>Breakfast</div>
+      <div class="food-chip"><span class="food-emoji">🥗</span>Salads</div>
+      <div class="food-chip"><span class="food-emoji">🫙</span>Chutneys</div>
+      <div class="food-chip"><span class="food-emoji">🥤</span>Drinks</div>
+      <div class="food-chip"><span class="food-emoji">🍬</span>Sweets</div>
+      <div class="food-chip"><span class="food-emoji">🌯</span>Snacks</div>
+      <div class="food-chip"><span class="food-emoji">🧆</span>Street food</div>
+      <div class="food-chip"><span class="food-emoji">🐟</span>Seafood</div>
+      <div class="food-chip"><span class="food-emoji">🍗</span>Non-veg</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section class="privacy-section" id="privacy">
+  <div class="container">
+    <p class="section-label" style="color: rgba(255,255,255,0.6);">Privacy &amp; data</p>
+    <h2 class="section-title">Your health data stays yours</h2>
+    <p class="section-intro">We built AaharAI with a privacy-first approach. No cloud sync, no ads, no selling your data.</p>
+    <div class="privacy-points">
+      <span class="privacy-point">📱 All data stored on your device</span>
+      <span class="privacy-point">🚫 No account or sign-up required</span>
+      <span class="privacy-point">🔒 Sensitive fields use encrypted storage</span>
+      <span class="privacy-point">🤖 Dish names sent to AI only when you request a rating</span>
+      <span class="privacy-point">🏥 Health diary never leaves your phone</span>
+      <span class="privacy-point">📊 Anonymous usage analytics only (no health data)</span>
+    </div>
+    <a class="btn-outline" href="privacy.html">Read our full Privacy Policy</a>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section class="download-section" id="download">
+  <div class="container">
+    <p class="section-label">Download</p>
+    <h2 class="section-title">Free to download</h2>
+    <p class="section-intro" style="margin: 0 auto 32px;">No subscription. No ads. AI ratings are included free up to your daily limit.</p>
+    <div>
+      <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.aaharai" target="_blank" rel="noopener">
+        ▶ Get it on Google Play
+      </a>
+    </div>
+    <p class="coming-soon">🍎 iOS / App Store — coming soon</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">🌿</div>
+  <p style="font-weight: 700; color: #fff; margin-bottom: 4px;">AaharAI</p>
+  <p style="margin-bottom: 20px;">Know your food. Live better.</p>
+  <div class="footer-links">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
+    <a href="mailto:contact.aaharai@gmail.com">Contact</a>
+  </div>
+  <p>© 2026 AaharAI. Made with ❤️ for Indian health.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AaharAI — Privacy Policy</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 760px; margin: 0 auto; padding: 24px 20px 60px; color: #1a1a1a; line-height: 1.7; }
+    h1 { color: #0B5568; font-size: 28px; margin-bottom: 4px; }
+    .meta { color: #666; font-size: 14px; margin-bottom: 32px; }
+    h2 { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 32px; margin-bottom: 6px; color: #333; }
+    p { margin: 0 0 12px; font-size: 15px; }
+    ul { margin: 0 0 12px; padding-left: 20px; }
+    li { margin-bottom: 4px; font-size: 15px; }
+    a { color: #0B5568; }
+    nav { margin-bottom: 28px; font-size: 14px; }
+    nav a { margin-right: 16px; }
+  </style>
+</head>
+<body>
+  <nav><a href="index.html">Home</a> <a href="terms.html">Terms of Use</a> <strong>Privacy Policy</strong></nav>
+  <h1>🌿 AaharAI</h1>
+  <h2 style="text-transform:none;font-size:22px;color:#1a1a1a;letter-spacing:0">Privacy Policy</h2>
+  <p class="meta">Last updated: 19 June 2026 &nbsp;|&nbsp; contact.aaharai@gmail.com</p>
+
+  <h2>1. Introduction</h2>
+  <p>AaharAI ("App," "we," "us," "our") is committed to protecting your privacy. This Privacy Policy explains what personal data we collect, how we use and protect it, and your rights. By using the App you agree to this policy. If you disagree, please uninstall the App.</p>
+  <p>This App is designed primarily for users in India. If you access the App from outside India, you do so voluntarily and are responsible for compliance with your local laws.</p>
+
+  <h2>2. Data We Collect</h2>
+  <p><strong>2.1 Data you provide:</strong></p>
+  <ul>
+    <li>Basic profile: name, age, gender, weight, dietary preference</li>
+    <li>Health profile: medical conditions, medications, allergies, fasting practice</li>
+    <li>Optional: email address (used only to pre-fill health report exports)</li>
+    <li>Food journal entries, meal times, hydration logs (water, coffee, tea, juice, and other drinks)</li>
+    <li>Health diary entries: blood pressure readings, glucose levels, weight logs, medications taken</li>
+  </ul>
+  <p><strong>2.2 Data we do NOT collect:</strong></p>
+  <ul>
+    <li>Device identifiers or advertising IDs</li>
+    <li>Location data (GPS or network-based)</li>
+    <li>Behavioural tracking or session recordings</li>
+    <li>Payment information (the App is free)</li>
+  </ul>
+  <p><strong>2.3 Usage analytics we DO collect (via PostHog):</strong></p>
+  <p>We use PostHog (an analytics platform) to collect limited, non-identifiable usage data to improve the App. This includes:</p>
+  <ul>
+    <li>In-app actions: food items rated, photo scans performed, features used</li>
+    <li>A randomly generated anonymous analytics ID (not linked to your name, email, or health data)</li>
+  </ul>
+  <p>PostHog analytics data does NOT include your health profile, medications, blood pressure readings, glucose levels, or any other sensitive health information. PostHog's privacy policy is at <a href="https://posthog.com/privacy" target="_blank">posthog.com/privacy</a>. You can disable analytics by not using the food rating and photo scan features.</p>
+  <p>We do not operate any server that stores your personal data. There is no account system.</p>
+
+  <h2>3. How We Use Your Data</h2>
+  <p><strong>3.1 On-device features:</strong> Your profile, journal, health diary, water logs, and pantry data are processed and stored exclusively on your device using encrypted local storage. They are never transmitted to our servers.</p>
+  <p><strong>3.2 AI food ratings:</strong> When you request a food rating, your health profile (conditions, medications, allergies, dietary type) is included in an API request sent to Groq's servers (using an OpenAI-compatible model) to generate a personalised text rating. When you use the photo scan feature, your health profile and the photo are sent to Google's Gemini API for visual identification. These are the only occasions on which your health data leaves your device.</p>
+  <p><strong>3.3 Usage analytics:</strong> Anonymous in-app action data (food names rated, features used) is sent to PostHog for product improvement purposes. No health profile data is included. See §2.3 above.</p>
+  <p><strong>3.4 No other transmission:</strong> We do not send your data to any advertising network, data broker, or other third party beyond those described in §3.2 and §3.3.</p>
+
+  <h2>4. Third-Party AI Processing</h2>
+  <p><strong>4.1 Groq (text food ratings):</strong> Text food ratings are powered by Groq's API (using an OpenAI-compatible language model). When you request a food rating, your health profile is included in the API request to Groq's servers. Groq's Privacy Policy: <a href="https://groq.com/privacy-policy" target="_blank">groq.com/privacy-policy</a>.</p>
+  <p><strong>4.2 Google Gemini (photo scan only):</strong> The photo identification feature is powered by Google's Gemini API. When you use photo scan, your photo and health profile are included in the request to Google's servers. Google's Privacy Policy: <a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a>.</p>
+  <p><strong>4.3 PostHog (usage analytics):</strong> Anonymous usage events are sent to PostHog. No health data is included. PostHog's Privacy Policy: <a href="https://posthog.com/privacy" target="_blank">posthog.com/privacy</a>.</p>
+  <p>We are not responsible for these third parties' data practices. If you are not comfortable with your health profile being sent to Groq or Google, do not use the food rating or photo scan features. All other features — water logging, health diary, pantry, journal browsing — work fully offline without any data leaving your device.</p>
+
+  <h2>5. Data Storage and Security</h2>
+  <p>Your data is stored on your device using AES-256 encrypted local storage. We implement reasonable technical measures to protect your information. However, no storage system is 100% secure, and we cannot guarantee absolute security against all threats.</p>
+  <p>You are responsible for maintaining the physical security of your device. We recommend:</p>
+  <ul>
+    <li>Keeping your device locked with a PIN or biometric authentication</li>
+    <li>Regularly using Health Diary → Export to back up your health data</li>
+    <li>Promptly deleting the App if your device is lost, stolen, or compromised</li>
+  </ul>
+
+  <h2>6. Sensitive Health Data</h2>
+  <p>The App collects and processes sensitive health information including medical conditions, medications, blood pressure, glucose levels, and weight. This data is:</p>
+  <ul>
+    <li>Stored encrypted on your device only</li>
+    <li>Sent to Groq's servers (text food rating) or Google's Gemini API (photo scan) only when you actively use those features</li>
+    <li>Never sold, licensed, or disclosed to any other party</li>
+    <li>Never used for advertising, profiling, or any purpose other than operating the App's features for your personal benefit</li>
+  </ul>
+
+  <h2>7. Children's Privacy</h2>
+  <p>This App is not intended for users under 18 years of age. We do not knowingly collect personal information from children under 18. If you are a parent or guardian and believe your child has used this App and provided personal data, contact us at <a href="mailto:contact.aaharai@gmail.com">contact.aaharai@gmail.com</a> and we will provide guidance on removing data from the device.</p>
+
+  <h2>8. Your Rights and Controls</h2>
+  <p>You may at any time:</p>
+  <ul>
+    <li>View your profile: Profile screen → stored information</li>
+    <li>Edit your health profile: Profile screen → any field</li>
+    <li>Delete all your data permanently: Profile → Reset App Data</li>
+    <li>Remove a family member's data: Profile → Family Members → Remove</li>
+    <li>Export your health diary: Health Diary → Export (📤)</li>
+  </ul>
+  <p>Since all data is stored locally on your device, uninstalling the App permanently erases all associated data. We hold no copies.</p>
+
+  <h2>9. Data Retention</h2>
+  <p>All data persists on your device until you delete it (via Reset App Data) or uninstall the App. We do not retain any copies on external servers because we do not maintain servers that store personal data.</p>
+
+  <h2>10. Changes to This Policy</h2>
+  <p>We may update this Privacy Policy from time to time. We will update the "Last updated" date at the top of this document. Continued use of the App after a change constitutes your acceptance of the revised policy.</p>
+
+  <h2>11. Governing Law</h2>
+  <p>This Privacy Policy is governed by the laws of India, including the Digital Personal Data Protection Act, 2023 (DPDPA), the Information Technology Act, 2000, and applicable rules thereunder.</p>
+
+  <h2>12. Contact &amp; Grievance Officer</h2>
+  <p>For privacy concerns, data requests, or to exercise your rights under Indian data protection law, contact:</p>
+  <p><strong>Email:</strong> <a href="mailto:contact.aaharai@gmail.com">contact.aaharai@gmail.com</a><br>We will respond to privacy-related requests within 30 days.</p>
+</body>
+</html>
